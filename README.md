@@ -1,4 +1,4 @@
-# interleave_nth
+# interleave
 
 Insert a custom string **after every _n_-th line** of a text file. The tool **always writes to a new .txt file** (never overwrites by default). If the target name exists, it appends a numeric suffix (e.g., `.1`, `.2`, …).
 
@@ -14,13 +14,13 @@ Insert a custom string **after every _n_-th line** of a text file. The tool **al
 Requires Python 3.8+.
 
 ```bash
-chmod +x interleave_nth.py
+chmod +x interleave.py
 ```
 
 ## Usage
 
 ```bash
-./interleave_nth.py INPUT_FILE [--sep "STRING"] [--nth N] [--include-trailing] [--outfile OUTPUT_FILE] [--stdout]
+./interleave.py INPUT_FILE [--sep "STRING"] [--nth N] [--include-trailing] [--outfile OUTPUT_FILE] [--stdout]
 ```
 
 ## Arguments
@@ -37,19 +37,19 @@ chmod +x interleave_nth.py
 **Every 2nd line, default output name:**
 
 ```bash
-./interleave_nth.py input.txt --sep " | " --nth 2
+./interleave.py input.txt --sep " | " --nth 2
 # -> writes input.interleaved.txt (or input.interleaved.1.txt if needed)
 ```
 
 **Every 3rd line with trailing insert, custom filename:**
 
 ```bash
-./interleave_nth.py input.txt --sep "***" --nth 3 --include-trailing --outfile chunked.txt
+./interleave.py input.txt --sep "***" --nth 3 --include-trailing --outfile chunked.txt
 # -> writes chunked.txt (or chunked.1.txt if needed)
 ```
 
 **Also print to terminal:**
 
 ```bash
-./interleave_nth.py input.txt --sep "<SEP>" --nth 5 --stdout
+./interleave.py input.txt --sep "<SEP>" --nth 5 --stdout
 ```
